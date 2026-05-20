@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STUNG · the neuroscience of rejection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0420;
+    --ink: #f5f1e8;
+    --ember: #ff3a4c;
+    --bruise: #c9216b;
+    --ice: #a8e1ff;
+    --amber: #ffb627;
+    --violet: #7b2cbf;
+    --surface: #1a0a2e;
+    --surface-2: #2d1240;
+    --border: #ff3a4c;
+    --muted: rgba(245, 241, 232, 0.6);
+    --red: #ff3344;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 50% 18%, rgba(255, 58, 76, 0.32), transparent 40%),
+      radial-gradient(circle at 18% 70%, rgba(201, 33, 107, 0.28), transparent 45%),
+      radial-gradient(circle at 88% 80%, rgba(123, 44, 191, 0.28), transparent 50%),
+      linear-gradient(180deg, #0a0420 0%, #1a0535 50%, #240a3a 100%);
+  }
+
+  /* ============= HERO ============= */
+  .hero {
+    position: relative;
+    padding: 3.5rem 1.5rem 1rem;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .title {
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(2.8rem, 11vw, 8rem);
+    line-height: 0.88;
+    letter-spacing: 0.02em;
+    background: linear-gradient(180deg, var(--amber) 0%, var(--ember) 45%, var(--bruise) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow:
+      0 0 30px rgba(255, 58, 76, 0.55),
+      0 0 60px rgba(201, 33, 107, 0.35);
+    filter: drop-shadow(4px 4px 0 #000);
+  }
+
+  .hero .deck {
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(0.95rem, 2.3vw, 1.3rem);
+    color: var(--ink);
+    margin-top: 0.9rem;
+    letter-spacing: 0.18em;
+    opacity: 0.88;
+  }
+  .hero .deck .accent { color: var(--ice); }
+  .hero .sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.6rem;
+    letter-spacing: 0.16em;
+  }
+
+  /* ============= STING DIAGRAM ============= */
+  .sting-wrap {
+    position: relative;
+    max-width: 760px;
+    margin: 2.5rem auto 3rem;
+    aspect-ratio: 16 / 10;
+    min-height: 340px;
+  }
+
+  .sting-stage {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at center, rgba(255, 58, 76, 0.18), transparent 65%),
+      linear-gradient(180deg, rgba(123, 44, 191, 0.08), rgba(0, 0, 0, 0.4));
+    border: 3px dashed var(--bruise);
+    border-radius: 18px;
+    box-shadow:
+      0 0 40px rgba(255, 58, 76, 0.35),
+      inset 0 0 80px rgba(201, 33, 107, 0.2);
+    overflow: hidden;
+  }
+
+  .epicenter {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--ember);
+    box-shadow:
+      0 0 30px var(--ember),
+      0 0 60px var(--bruise),
+      inset 0 0 8px #fff;
+    z-index: 5;
+    animation: hot 1.4s ease-in-out infinite;
+  }
+  @keyframes hot {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.25); }
+  }
+
+  .ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid var(--ember);
+    border-radius: 50%;
+    opacity: 0;
+    animation: pulse-out 3.5s ease-out infinite;
+  }
+  .ring.r1 { animation-delay: 0s; border-color: var(--ember); }
+  .ring.r2 { animation-delay: 1.1s; border-color: var(--bruise); }
+  .ring.r3 { animation-delay: 2.2s; border-color: var(--amber); }
+  @keyframes pulse-out {
+    0%   { width: 22px; height: 22px; opacity: 0.9; border-width: 4px; }
+    100% { width: 480px; height: 480px; opacity: 0; border-width: 1px; }
+  }
+
+  .region-label {
+    position: absolute;
+    background: #000;
+    color: var(--ink);
+    border: 2px solid var(--ember);
+    padding: 0.45rem 0.7rem;
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(0.65rem, 1.3vw, 0.9rem);
+    letter-spacing: 0.06em;
+    border-radius: 4px;
+    box-shadow: 4px 4px 0 var(--bruise);
+    z-index: 4;
+    white-space: nowrap;
+  }
+  .region-label.ice { border-color: var(--ice); box-shadow: 4px 4px 0 var(--violet); color: var(--ice); }
+  .region-label.amber { border-color: var(--amber); box-shadow: 4px 4px 0 var(--bruise); color: var(--amber); }
+  .region-label.violet { border-color: var(--violet); box-shadow: 4px 4px 0 var(--ice); color: var(--violet); background: #0d0322; }
+  .region-label small {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.58rem;
+    color: rgba(245,241,232,0.55);
+    letter-spacing: 0.12em;
+    margin-top: 2px;
+  }
+  .rl-1 { top: 8%; left: 12%; transform: rotate(-3deg); }
+  .rl-2 { top: 8%; right: 12%; transform: rotate(3deg); }
+  .rl-3 { top: 50%; left: 4%; transform: translateY(-50%) rotate(-2deg); }
+  .rl-4 { top: 50%; right: 4%; transform: translateY(-50%) rotate(2deg); }
+  .rl-5 { bottom: 8%; left: 18%; transform: rotate(2deg); }
+  .rl-6 { bottom: 8%; right: 18%; transform: rotate(-2deg); }
+
+  /* ============= CONTAINER + NAV ============= */
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 5rem;
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    flex-wrap: wrap;
+    border-top: 3px solid var(--ember);
+    padding-top: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-header h2 {
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: var(--ice);
+    text-shadow: 3px 3px 0 #000, 0 0 20px var(--ice);
+    letter-spacing: 0.04em;
+  }
+  .section-header .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--ink);
+    letter-spacing: 0.1em;
+  }
+  .section-header .meta kbd {
+    font-family: inherit;
+    background: #000;
+    border: 1px solid var(--ember);
+    padding: 0.1rem 0.5rem;
+    border-radius: 2px;
+    font-size: 0.65rem;
+    color: var(--ember);
+  }
+
+  .nav-pads {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.7rem;
+    margin-bottom: 2.5rem;
+  }
+  .nav-pad {
+    position: relative;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    color: var(--ink);
+    padding: 0.9rem 1rem;
+    text-align: left;
+    font: inherit;
+    font-family: 'Bungee', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.12s ease, background 0.12s ease;
+    box-shadow: 4px 4px 0 var(--bruise);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .nav-pad .pad-num {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--ice);
+    letter-spacing: 0.18em;
+    margin-bottom: 0.3rem;
+  }
+  .nav-pad:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--amber);
+    background: var(--surface-2);
+  }
+  .nav-pad.active {
+    background: linear-gradient(135deg, var(--ember) 0%, var(--bruise) 100%);
+    color: #fff;
+    box-shadow: 4px 4px 0 var(--amber), 0 0 30px rgba(255, 58, 76, 0.55);
+  }
+  .nav-pad.active .pad-num { color: #fff; }
+
+  /* ============= PAGES ============= */
+  .page { display: none; animation: fadein 0.3s ease; }
+  .page.active { display: block; }
+  @keyframes fadein {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .timing-tag {
+    display: inline-block;
+    background: var(--amber);
+    color: #000;
+    font-family: 'Bungee', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    margin-right: 0.6rem;
+    vertical-align: middle;
+  }
+
+  h3.page-h {
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+    color: var(--ember);
+    text-shadow: 2px 2px 0 #000, 0 0 18px var(--ember);
+    letter-spacing: 0.03em;
+    margin: 2rem 0 1rem;
+  }
+
+  p.body {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--ink);
+    margin: 0 0 1rem;
+    font-weight: 600;
+  }
+  p.body strong { color: var(--amber); font-weight: 800; }
+  p.body em { color: var(--ice); font-style: normal; }
+
+  .callout {
+    background: var(--surface);
+    border: 2px solid var(--ice);
+    border-left-width: 8px;
+    padding: 1rem 1.2rem;
+    margin: 1.2rem 0;
+    border-radius: 3px;
+    box-shadow: 4px 4px 0 var(--ember);
+  }
+  .callout .callout-label {
+    font-family: 'Bungee', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--ice);
+    margin-bottom: 0.5rem;
+  }
+  .callout p { font-family: 'Inter', sans-serif; font-weight: 600; line-height: 1.6; }
+  .callout.warm { border-color: var(--amber); box-shadow: 4px 4px 0 var(--bruise); }
+  .callout.warm .callout-label { color: var(--amber); }
+  .callout.red { border-color: var(--ember); box-shadow: 4px 4px 0 var(--amber); }
+  .callout.red .callout-label { color: var(--ember); }
+
+  .divider {
+    border: none;
+    border-top: 2px dashed var(--ember);
+    margin: 2rem 0;
+    opacity: 0.55;
+  }
+
+  .steps { display: flex; flex-direction: column; gap: 0.8rem; }
+  .step {
+    display: flex;
+    gap: 1rem;
+    background: var(--surface);
+    border: 2px solid var(--ember);
+    padding: 1rem 1.2rem;
+    border-radius: 3px;
+    box-shadow: 4px 4px 0 var(--ice);
+  }
+  .step-num {
+    font-family: 'Bungee', sans-serif;
+    font-size: 1.6rem;
+    color: var(--amber);
+    text-shadow: 0 0 12px var(--amber), 2px 2px 0 #000;
+    min-width: 40px;
+  }
+  .step-q { font-family: 'Inter', sans-serif; font-weight: 700; color: var(--ink); margin-bottom: 0.4rem; line-height: 1.5; }
+  .step-hint { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--muted); line-height: 1.55; }
+
+  /* ============= MECHANISM PADS ============= */
+  .mech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.9rem;
+    margin: 1.5rem 0;
+  }
+  .mech-pad {
+    position: relative;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    color: var(--ink);
+    padding: 1.2rem 1rem 1.5rem;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.12s ease, background 0.12s ease;
+    min-height: 130px;
+    box-shadow: 4px 4px 0 var(--bruise);
+    border-radius: 3px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .mech-pad::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(255, 58, 76, 0.15) 100%);
+    pointer-events: none;
+  }
+  .mech-pad:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--amber);
+    background: var(--surface-2);
+  }
+  .mech-pad .mech-key {
+    position: absolute;
+    top: 0.55rem;
+    right: 0.7rem;
+    font-family: 'Bungee', sans-serif;
+    font-size: 0.85rem;
+    color: var(--amber);
+    text-shadow: 0 0 10px var(--amber);
+  }
+  .mech-pad .mech-index {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--ice);
+    letter-spacing: 0.18em;
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+  }
+  .mech-pad .mech-title {
+    font-family: 'Bungee', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  .mech-pad .mech-status {
+    font-family: 'Bungee', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    color: var(--amber);
+    text-shadow: 0 0 8px var(--amber);
+    margin-top: 0.7rem;
+  }
+  .mech-pad.open {
+    background: linear-gradient(135deg, rgba(255, 58, 76, 0.25) 0%, rgba(123, 44, 191, 0.18) 100%);
+    border-color: var(--amber);
+    box-shadow: 4px 4px 0 var(--amber), 0 0 30px rgba(255, 182, 39, 0.4);
+  }
+
+  .mech-detail {
+    background: var(--surface);
+    border: 2px solid var(--amber);
+    border-radius: 3px;
+    padding: 1.4rem 1.5rem;
+    margin: 0.5rem 0 1.5rem;
+    box-shadow: 5px 5px 0 var(--bruise);
+    display: none;
+  }
+  .mech-detail.show { display: block; animation: fadein 0.35s ease; }
+  .mech-detail h4 {
+    font-family: 'Bungee', sans-serif;
+    color: var(--amber);
+    text-shadow: 2px 2px 0 #000, 0 0 14px var(--amber);
+    font-size: 1.15rem;
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.03em;
+  }
+  .mech-detail p {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    line-height: 1.65;
+    margin-bottom: 0.85rem;
+    color: var(--ink);
+  }
+  .mech-detail p strong { color: var(--amber); }
+  .mech-detail p em { color: var(--ice); font-style: normal; }
+  .mech-detail .aside {
+    background: rgba(0, 0, 0, 0.4);
+    border-left: 4px solid var(--amber);
+    padding: 0.7rem 1rem;
+    margin: 0.8rem 0;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    color: var(--amber);
+    font-size: 0.92rem;
+  }
+  .mech-detail .citation {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    border-top: 1px dashed var(--ember);
+    padding-top: 0.7rem;
+    margin-top: 0.8rem;
+    letter-spacing: 0.04em;
+  }
+  .mech-detail .caveat {
+    background: rgba(255, 51, 68, 0.12);
+    border-left: 4px solid var(--ember);
+    padding: 0.7rem 1rem;
+    margin: 0.8rem 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ember);
+    line-height: 1.55;
+  }
+
+  /* ============= GAME META ============= */
+  .game-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1rem 0 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--ice);
+    letter-spacing: 0.1em;
+    flex-wrap: wrap;
+  }
+  .game-counter { font-family: 'Bungee', sans-serif; color: var(--amber); }
+  .game-bar-wrap {
+    flex: 1;
+    min-width: 140px;
+    height: 8px;
+    background: rgba(255, 58, 76, 0.15);
+    border: 1px solid var(--ember);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .game-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--ember), var(--bruise), var(--violet));
+    box-shadow: 0 0 12px var(--ember);
+    width: 0;
+    transition: width 0.4s ease;
+  }
+  .game-score-display { color: var(--amber); font-family: 'Bungee', sans-serif; }
+
+  /* ============= CYBERBALL ============= */
+  .cb-stage {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 11;
+    min-height: 360px;
+    background:
+      radial-gradient(ellipse at center, rgba(123, 44, 191, 0.18), transparent 70%),
+      linear-gradient(180deg, rgba(255, 58, 76, 0.05), rgba(0, 0, 0, 0.4));
+    border: 3px dashed var(--ice);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(168, 225, 255, 0.25), inset 0 0 60px rgba(123, 44, 191, 0.15);
+  }
+  .cb-player {
+    position: absolute;
+    width: 86px;
+    height: 86px;
+    margin-left: -43px;
+    margin-top: -43px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    border: 3px solid var(--ice);
+    box-shadow: 0 0 18px rgba(168, 225, 255, 0.4);
+    font-family: 'Bungee', sans-serif;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    cursor: default;
+    user-select: none;
+  }
+  .cb-player .cb-throws {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ice);
+    margin-top: 2px;
+    opacity: 0.75;
+  }
+  .cb-player.holder {
+    border-color: var(--amber);
+    box-shadow: 0 0 24px var(--amber), 0 0 50px rgba(255, 182, 39, 0.5);
+    transform: scale(1.06);
+  }
+  .cb-player.you {
+    border-color: var(--ember);
+    box-shadow: 0 0 18px var(--ember);
+  }
+  .cb-player.you.holder {
+    border-color: var(--amber);
+    box-shadow: 0 0 24px var(--amber), 0 0 50px rgba(255, 182, 39, 0.55);
+  }
+  .cb-player.clickable {
+    cursor: pointer;
+  }
+  .cb-player.clickable:hover {
+    box-shadow: 0 0 22px var(--amber);
+    transform: scale(1.04);
+  }
+  .cb-ball {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    margin-left: -11px;
+    margin-top: -11px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, var(--amber) 50%, var(--ember) 95%);
+    box-shadow: 0 0 14px var(--amber), 0 0 28px var(--ember);
+    transition: left 0.55s cubic-bezier(0.5, -0.3, 0.5, 1.4), top 0.55s cubic-bezier(0.5, -0.3, 0.5, 1.4);
+    z-index: 5;
+  }
+  .cb-prompt {
+    position: absolute;
+    bottom: 0.7rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Bungee', sans-serif;
+    color: var(--amber);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-shadow: 0 0 10px rgba(255, 182, 39, 0.6);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .cb-end {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 4, 32, 0.94);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+    text-align: center;
+    border-radius: 13px;
+    z-index: 10;
+  }
+  .cb-end.show { display: flex; }
+  .cb-end h4 {
+    font-family: 'Bungee', sans-serif;
+    color: var(--ember);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    text-shadow: 2px 2px 0 #000, 0 0 20px var(--ember);
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.04em;
+  }
+  .cb-end .cb-stats {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--ice);
+    font-size: 0.95rem;
+    margin-bottom: 1.4rem;
+    line-height: 1.7;
+  }
+  .cb-end .cb-stats strong { color: var(--amber); font-weight: 700; }
+  .cb-slider {
+    width: min(380px, 90%);
+    margin: 0.5rem 0 1.2rem;
+  }
+  .cb-slider label {
+    display: block;
+    font-family: 'Bungee', sans-serif;
+    color: var(--ink);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+  .cb-slider input[type="range"] {
+    width: 100%;
+    accent-color: var(--ember);
+  }
+  .cb-slider .slider-value {
+    font-family: 'Bungee', sans-serif;
+    color: var(--amber);
+    font-size: 1.2rem;
+    margin-top: 0.4rem;
+    text-shadow: 0 0 8px var(--amber);
+  }
+  .cb-end button, .game-btn {
+    font-family: 'Bungee', sans-serif;
+    background: linear-gradient(135deg, var(--ember), var(--bruise));
+    color: #fff;
+    border: 2px solid #000;
+    padding: 0.7rem 1.4rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    border-radius: 3px;
+    box-shadow: 4px 4px 0 var(--amber);
+    transition: transform 0.08s ease, box-shadow 0.12s ease;
+  }
+  .cb-end button:hover, .game-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--ice);
+  }
+
+  /* ============= SIGNAL VS NOISE ============= */
+  .sn-card {
+    background: var(--surface);
+    border: 2px solid var(--ice);
+    border-radius: 3px;
+    padding: 1.5rem;
+    box-shadow: 5px 5px 0 var(--bruise);
+  }
+  .sn-scenario-tag {
+    font-family: 'Bungee', sans-serif;
+    color: var(--amber);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    margin-bottom: 0.7rem;
+  }
+  .sn-text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 1.08rem;
+    line-height: 1.55;
+    color: var(--ink);
+    margin-bottom: 1.3rem;
+  }
+  .sn-text em { color: var(--ice); font-style: italic; }
+  .sn-vote-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+  .sn-btn {
+    font-family: 'Bungee', sans-serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
+    padding: 1.1rem 0.8rem;
+    background: var(--surface-2);
+    color: var(--ink);
+    border: 2px solid var(--ember);
+    border-radius: 3px;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--ember);
+    transition: transform 0.08s ease, box-shadow 0.12s ease, background 0.12s ease;
+  }
+  .sn-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--amber);
+    background: rgba(255, 58, 76, 0.15);
+  }
+  .sn-btn.noise { border-color: var(--ice); box-shadow: 4px 4px 0 var(--ice); }
+  .sn-btn.noise:hover { box-shadow: 6px 6px 0 var(--amber); background: rgba(168, 225, 255, 0.12); }
+  .sn-reveal {
+    display: none;
+    margin-top: 1rem;
+    padding: 1rem 1.2rem;
+    background: rgba(255, 182, 39, 0.08);
+    border-left: 4px solid var(--amber);
+    border-radius: 3px;
+  }
+  .sn-reveal.show { display: block; animation: fadein 0.3s ease; }
+  .sn-reveal .verdict {
+    font-family: 'Bungee', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.6rem;
+  }
+  .sn-reveal .verdict.right { color: var(--amber); text-shadow: 0 0 10px var(--amber); }
+  .sn-reveal .verdict.wrong { color: var(--ember); text-shadow: 0 0 10px var(--ember); }
+  .sn-reveal p {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.6;
+    margin: 0 0 0.5rem;
+  }
+  .sn-reveal p strong { color: var(--amber); }
+  .sn-reveal .next-btn {
+    margin-top: 0.7rem;
+    font-family: 'Bungee', sans-serif;
+    background: var(--amber);
+    color: #000;
+    border: none;
+    padding: 0.55rem 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    border-radius: 3px;
+    box-shadow: 3px 3px 0 #000;
+  }
+  .sn-reveal .next-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #000; }
+
+  .sn-end {
+    display: none;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    background: var(--surface);
+    border: 2px solid var(--amber);
+    border-radius: 3px;
+    box-shadow: 5px 5px 0 var(--ember);
+  }
+  .sn-end.show { display: block; animation: fadein 0.3s ease; }
+  .sn-end h4 {
+    font-family: 'Bungee', sans-serif;
+    color: var(--ember);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    text-shadow: 2px 2px 0 #000, 0 0 20px var(--ember);
+    margin-bottom: 1rem;
+    letter-spacing: 0.04em;
+  }
+  .sn-end .sn-score {
+    font-family: 'Bungee', sans-serif;
+    color: var(--amber);
+    font-size: 2.2rem;
+    margin-bottom: 1.3rem;
+    text-shadow: 0 0 16px var(--amber);
+  }
+  .sn-end p {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.65;
+    max-width: 520px;
+    margin: 0 auto 1rem;
+    text-align: left;
+  }
+  .sn-end p strong { color: var(--amber); }
+  .sn-end p em { color: var(--ice); font-style: normal; }
+  .sn-end ul {
+    text-align: left;
+    max-width: 520px;
+    margin: 0 auto 1.2rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    color: var(--ink);
+    padding-left: 1.2rem;
+  }
+  .sn-end ul li { margin-bottom: 0.45rem; line-height: 1.5; }
+
+  /* ============= PAGE NAV ============= */
+  .page-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.8rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px dashed var(--ember);
+  }
+  .page-nav button {
+    font-family: 'Bungee', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    border: 2px solid var(--ember);
+    padding: 0.7rem 1.2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    border-radius: 3px;
+    box-shadow: 4px 4px 0 var(--ice);
+    transition: transform 0.08s ease, box-shadow 0.12s ease;
+  }
+  .page-nav button:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--amber); }
+  .page-nav button.ghost {
+    background: transparent;
+    border-color: var(--muted);
+    color: var(--muted);
+    box-shadow: 4px 4px 0 var(--muted);
+  }
+
+  .checkout-card {
+    background: linear-gradient(135deg, rgba(255, 58, 76, 0.2) 0%, rgba(123, 44, 191, 0.18) 100%);
+    border: 2px solid var(--amber);
+    border-radius: 4px;
+    padding: 1.5rem;
+    margin-top: 1rem;
+    box-shadow: 5px 5px 0 var(--ice);
+  }
+  .checkout-card h4 {
+    font-family: 'Bungee', sans-serif;
+    color: var(--amber);
+    font-size: 1.1rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 10px var(--amber);
+  }
+  .checkout-card p {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  .menu-list {
+    list-style: none;
+    counter-reset: menu;
+    padding: 0;
+    margin: 1rem 0;
+  }
+  .menu-list li {
+    counter-increment: menu;
+    background: var(--surface);
+    border: 2px solid var(--ember);
+    padding: 1rem 1.2rem 1rem 3.4rem;
+    margin-bottom: 0.6rem;
+    border-radius: 3px;
+    position: relative;
+    box-shadow: 3px 3px 0 var(--amber);
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .menu-list li::before {
+    content: counter(menu);
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    font-family: 'Bungee', sans-serif;
+    color: var(--amber);
+    font-size: 1.4rem;
+    text-shadow: 0 0 10px var(--amber);
+  }
+  .menu-list li strong { color: var(--ice); }
+
+  /* ============= FOOTER ============= */
+  .foot {
+    text-align: center;
+    padding: 2.5rem 1.5rem 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    border-top: 1px dashed rgba(255, 58, 76, 0.3);
+    margin-top: 3rem;
+  }
+  .foot a { color: var(--ice); text-decoration: none; }
+  .foot a:hover { color: var(--amber); text-decoration: underline; }
+
+  @media (max-width: 560px) {
+    .sting-wrap { aspect-ratio: 1 / 1; }
+    .cb-stage { aspect-ratio: 1 / 1; min-height: 300px; }
+    .sn-vote-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============= HERO ============= -->
+<header class="hero">
+  <h1 class="title">STUNG</h1>
+  <div class="deck">THE NEUROSCIENCE OF <span class="accent">REJECTION</span></div>
+  <div class="sub">A 75-MINUTE GROUP · ADOLESCENT &amp; YOUNG ADULT · NUCKOLS / HESITATION MEDIA</div>
+
+  <div class="sting-wrap">
+    <div class="sting-stage">
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+      <div class="epicenter"></div>
+
+      <div class="region-label rl-1">dACC<small>THE ALARM</small></div>
+      <div class="region-label ice rl-2">rVLPFC<small>THE WORK</small></div>
+      <div class="region-label amber rl-3">sgACC<small>THE COLOR</small></div>
+      <div class="region-label rl-4">AI<small>THE BODY</small></div>
+      <div class="region-label violet rl-5">VS<small>THE GAP</small></div>
+      <div class="region-label amber rl-6">μ-OPIOID<small>THE CHEMISTRY</small></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============= MAIN CONTAINER ============= -->
+<div class="container">
+
+  <div class="section-header">
+    <h2>SESSION PANEL</h2>
+    <div class="meta">PRESS A PAD · <kbd>0</kbd>–<kbd>5</kbd></div>
+  </div>
+
+  <div class="nav-pads" role="tablist">
+    <button class="nav-pad active" data-page="0" onclick="showPage(0, this)">
+      <span class="pad-num">PAD 00</span>WELCOME
+    </button>
+    <button class="nav-pad" data-page="1" onclick="showPage(1, this)">
+      <span class="pad-num">PAD 01</span>THE MAP
+    </button>
+    <button class="nav-pad" data-page="2" onclick="showPage(2, this)">
+      <span class="pad-num">PAD 02</span>CYBERBALL
+    </button>
+    <button class="nav-pad" data-page="3" onclick="showPage(3, this)">
+      <span class="pad-num">PAD 03</span>SIGNAL · NOISE
+    </button>
+    <button class="nav-pad" data-page="4" onclick="showPage(4, this)">
+      <span class="pad-num">PAD 04</span>DISCUSSION
+    </button>
+    <button class="nav-pad" data-page="5" onclick="showPage(5, this)">
+      <span class="pad-num">PAD 05</span>CLOSING
+    </button>
+  </div>
+
+  <!-- ============= PAGE 0 — WELCOME ============= -->
+  <div class="page active" data-page="0">
+    <h3 class="page-h"><span class="timing-tag">8 to 10 MIN</span>About today</h3>
+
+    <p class="body">You're going to learn what your brain is actually doing when you get stung. <strong>Not what it's doing wrong. What it's doing.</strong></p>
+
+    <p class="body">Five things you'll have a name for by the end:</p>
+    <p class="body">— <em>the alarm</em> — the region that fires when something behaviorally important is happening<br>
+    — <em>the color</em> — the region that gives rejection its after-flavor<br>
+    — <em>the body</em> — the region that lives in your chest and stomach<br>
+    — <em>the gap</em> — the part that measures what isn't there<br>
+    — <em>the chemistry</em> — the body's belonging-and-loss system<br>
+    — <em>the work</em> — the part you'll be training</p>
+
+    <p class="body">You'll also play two games. <strong>The first is a real research paradigm. Researchers have been using it for twenty-five years.</strong> The second is on you and your phone.</p>
+
+    <div class="callout">
+      <div class="callout-label">FRAME</div>
+      <p>This is not a "your brain isn't done yet" session. Your brain is doing what brains do. The skill is not making it stop. The skill is what you do after it sounds.</p>
+    </div>
+
+    <h3 class="page-h"><span class="timing-tag">10 to 12 MIN</span>Bridge questions</h3>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div>
+          <div class="step-q">When was the last time you got stung? What was the trigger?</div>
+          <div class="step-hint">A message, a silence, a look across a room. Specific is better than general.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div>
+          <div class="step-q">Did your reaction match what actually happened? Or was the reaction bigger than the stimulus?</div>
+          <div class="step-hint">No wrong answer. Most reactions are bigger than the stimulus. That's the system working as designed.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div>
+          <div class="step-q">What do you do when it doesn't go away — when the replay starts?</div>
+          <div class="step-hint">Distraction, rumination, talking it out, scrolling, working out, eating. Whatever it is, name it.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div>
+          <div class="step-q">Who do you trust to read these signals with you? What do they do that helps?</div>
+          <div class="step-hint">If the answer is "no one," that's data too. Worth saying out loud.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-nav">
+      <button class="ghost" disabled>← END</button>
+      <button onclick="showPage(1)">THE MAP →</button>
+    </div>
+  </div>
+
+  <!-- ============= PAGE 1 — THE MAP ============= -->
+  <div class="page" data-page="1">
+    <h3 class="page-h"><span class="timing-tag">18 to 22 MIN</span>Smash a pad to open the region</h3>
+
+    <p class="body">Six regions. Each one does a piece of the job. The popular line is "social pain is physical pain" — that overshoots. The honest line is: <strong>your brain treats rejection seriously because separation from the group was a survival threat for most of human history.</strong> The regions you'll meet are how it does that.</p>
+
+    <div class="mech-grid" id="mech-grid">
+      <button class="mech-pad" data-mech="0" onclick="openMech(0, this)">
+        <div class="mech-key">A</div>
+        <div>
+          <div class="mech-index">REGION 01</div>
+          <div class="mech-title">The Alarm</div>
+        </div>
+        <div class="mech-status">▶ OPEN</div>
+      </button>
+      <button class="mech-pad" data-mech="1" onclick="openMech(1, this)">
+        <div class="mech-key">B</div>
+        <div>
+          <div class="mech-index">REGION 02</div>
+          <div class="mech-title">The Color</div>
+        </div>
+        <div class="mech-status">▶ OPEN</div>
+      </button>
+      <button class="mech-pad" data-mech="2" onclick="openMech(2, this)">
+        <div class="mech-key">C</div>
+        <div>
+          <div class="mech-index">REGION 03</div>
+          <div class="mech-title">The Body</div>
+        </div>
+        <div class="mech-status">▶ OPEN</div>
+      </button>
+      <button class="mech-pad" data-mech="3" onclick="openMech(3, this)">
+        <div class="mech-key">D</div>
+        <div>
+          <div class="mech-index">REGION 04</div>
+          <div class="mech-title">The Gap</div>
+        </div>
+        <div class="mech-status">▶ OPEN</div>
+      </button>
+      <button class="mech-pad" data-mech="4" onclick="openMech(4, this)">
+        <div class="mech-key">E</div>
+        <div>
+          <div class="mech-index">REGION 05</div>
+          <div class="mech-title">The Chemistry</div>
+        </div>
+        <div class="mech-status">▶ OPEN</div>
+      </button>
+      <button class="mech-pad" data-mech="5" onclick="openMech(5, this)">
+        <div class="mech-key">F</div>
+        <div>
+          <div class="mech-index">REGION 06</div>
+          <div class="mech-title">The Work</div>
+        </div>
+        <div class="mech-status">▶ OPEN</div>
+      </button>
+    </div>
+
+    <div id="mech-detail-host"></div>
+
+    <div class="page-nav">
+      <button onclick="showPage(0)">← WELCOME</button>
+      <button onclick="showPage(2)">CYBERBALL →</button>
+    </div>
+  </div>
+
+  <!-- ============= PAGE 2 — CYBERBALL ============= -->
+  <div class="page" data-page="2">
+    <h3 class="page-h"><span class="timing-tag">15 to 18 MIN</span>Three players. A ball. Pay attention.</h3>
+
+    <p class="body">You're about to play <strong>Cyberball</strong>. Three other players. You pass a ball back and forth. That's it. Pay attention to what your body does, where you feel anything, what your mind starts to say.</p>
+
+    <p class="body"><em>This is the same paradigm researchers have been using since the early 2000s in fMRI studies of rejection.</em> The science reveal comes after the game ends.</p>
+
+    <div class="game-meta">
+      <span>THROWS: <span class="game-counter" id="cb-throws">0 / 24</span></span>
+      <div class="game-bar-wrap"><div class="game-bar-fill" id="cb-bar"></div></div>
+      <span>TO YOU: <span class="game-score-display" id="cb-toyou">0</span></span>
+    </div>
+
+    <div class="cb-stage" id="cb-stage">
+      <div class="cb-player" id="cb-p1" style="left: 22%; top: 18%;">
+        <div>ALEX</div>
+        <div class="cb-throws" id="cb-p1-throws">0</div>
+      </div>
+      <div class="cb-player" id="cb-p2" style="left: 78%; top: 28%;">
+        <div>JORDAN</div>
+        <div class="cb-throws" id="cb-p2-throws">0</div>
+      </div>
+      <div class="cb-player" id="cb-p3" style="left: 78%; top: 72%;">
+        <div>SAM</div>
+        <div class="cb-throws" id="cb-p3-throws">0</div>
+      </div>
+      <div class="cb-player you" id="cb-p0" style="left: 22%; top: 78%;">
+        <div>YOU</div>
+        <div class="cb-throws" id="cb-p0-throws">0</div>
+      </div>
+      <div class="cb-ball" id="cb-ball" style="left: 50%; top: 50%;"></div>
+      <div class="cb-prompt" id="cb-prompt">CLICK START</div>
+
+      <div class="cb-end" id="cb-end">
+        <h4>GAME OVER</h4>
+        <div class="cb-stats" id="cb-stats"></div>
+        <div class="cb-slider">
+          <label for="cb-distress">RIGHT NOW · HOW MUCH DID THAT BOTHER YOU?</label>
+          <input type="range" id="cb-distress" min="1" max="10" value="5">
+          <div class="slider-value" id="cb-distress-val">5</div>
+        </div>
+        <button onclick="cyberballReveal()">REVEAL THE SCIENCE →</button>
+      </div>
+    </div>
+
+    <div style="margin-top: 1rem; text-align: center;">
+      <button class="game-btn" id="cb-start-btn" onclick="cyberballStart()">START</button>
+      <button class="game-btn" id="cb-reset-btn" onclick="cyberballReset()" style="display:none;">PLAY AGAIN</button>
+    </div>
+
+    <div class="callout red" id="cb-reveal" style="display:none;">
+      <div class="callout-label">SCIENCE REVEAL</div>
+      <p>You just played Cyberball. The first seven or eight throws included you about as often as the other three players. Then we cut you out.</p>
+      <p>In the fMRI version of this exact game:</p>
+      <p>— Your <strong>dACC</strong> fires above baseline within seconds of the unincluded throws.<br>
+      — Your <strong>anterior insula</strong> follows almost immediately.<br>
+      — Your <strong>sgACC</strong> is what scales most reliably with how distressed you actually feel.<br>
+      — People who score high on rejection sensitivity show the biggest signal of all.</p>
+      <p>This was a computer. Three names. A ball. <em>Your brain did not care that none of it was real.</em> That is the system. That is what it does. That is why a "k." can sting at 11pm.</p>
+      <p style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--muted); border-top: 1px dashed var(--ember); padding-top: 0.7rem; margin-top: 0.8rem;">Eisenberger, Lieberman, &amp; Williams (2003). <em>Science</em> 302(5643), 290–292. · Masten et al. (2009). <em>SCAN</em> 4(2), 143–157.</p>
+    </div>
+
+    <div class="page-nav">
+      <button onclick="showPage(1)">← THE MAP</button>
+      <button onclick="showPage(3)">SIGNAL · NOISE →</button>
+    </div>
+  </div>
+
+  <!-- ============= PAGE 3 — SIGNAL VS NOISE ============= -->
+  <div class="page" data-page="3">
+    <h3 class="page-h"><span class="timing-tag">12 to 15 MIN</span>Call each one. Then watch the reveal.</h3>
+
+    <p class="body">Your brain treats <em>"rejection signal I missed"</em> and <em>"noise I read as rejection"</em> very differently. Missing a real rejection feels worse — evolutionarily, getting cut from the group was a survival threat. So <strong>your alarm is calibrated to err toward false positives.</strong></p>
+
+    <p class="body">That's the cost. A lot of stings that weren't. <em>The skill is the post-game review.</em></p>
+
+    <p class="body">Eight scenarios. Pick <strong>SIGNAL</strong> if you think it's real rejection data. Pick <strong>NOISE</strong> if you think it's noise your brain is reading as rejection. Then we'll look at it together.</p>
+
+    <div class="game-meta">
+      <span>ROUND: <span class="game-counter" id="sn-round">1 / 8</span></span>
+      <div class="game-bar-wrap"><div class="game-bar-fill" id="sn-bar"></div></div>
+      <span>SCORE: <span class="game-score-display" id="sn-score">0</span></span>
+    </div>
+
+    <div class="sn-card" id="sn-card">
+      <div class="sn-scenario-tag" id="sn-tag">SCENARIO 01</div>
+      <div class="sn-text" id="sn-text">Loading…</div>
+      <div class="sn-vote-row">
+        <button class="sn-btn" onclick="snVote('signal')">▲ SIGNAL</button>
+        <button class="sn-btn noise" onclick="snVote('noise')">○ NOISE</button>
+      </div>
+      <div class="sn-reveal" id="sn-reveal">
+        <div class="verdict" id="sn-verdict"></div>
+        <p id="sn-explain"></p>
+        <button class="next-btn" onclick="snNext()">NEXT →</button>
+      </div>
+    </div>
+
+    <div class="sn-end" id="sn-end">
+      <h4>FINAL CALL</h4>
+      <div class="sn-score" id="sn-final-score">0 / 8</div>
+      <p>Here's what's happening underneath. Your brain calibrated this system early — usually before age twelve — based on how often rejection signals turned out to be real in the environment you grew up in. <strong>If real rejection happened a lot, the alarm runs hot for life.</strong> That's not a defect. That's the system doing its job under the conditions it was trained on.</p>
+      <p>The skill isn't shutting the alarm off. The skill is:</p>
+      <ul>
+        <li><strong>Notice the alarm.</strong> Don't argue with it. Just register that it fired.</li>
+        <li><strong>Name what you're seeing.</strong> A message. A silence. A look. Not "what it means" yet — what literally happened.</li>
+        <li><strong>Hold the verdict until you have more data.</strong> One data point is rarely enough.</li>
+        <li><strong>Run the post-game review on the data, not on yourself.</strong> "Why am I like this" is rumination. "What happened, in order" is processing.</li>
+      </ul>
+      <p style="text-align: center; margin-top: 1.5rem;"><button class="game-btn" onclick="snReset()">PLAY AGAIN</button></p>
+    </div>
+
+    <div class="page-nav">
+      <button onclick="showPage(2)">← CYBERBALL</button>
+      <button onclick="showPage(4)">DISCUSSION →</button>
+    </div>
+  </div>
+
+  <!-- ============= PAGE 4 — DISCUSSION ============= -->
+  <div class="page" data-page="4">
+    <h3 class="page-h"><span class="timing-tag">10 to 12 MIN</span>Open it up</h3>
+
+    <p class="body">Four questions. Pick the one that lands first. The rest if there's time.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div>
+          <div class="step-q">Which Signal-vs-Noise scenario hit hardest? Why that one?</div>
+          <div class="step-hint">The one that hit hardest usually points to where your alarm is calibrated tightest.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div>
+          <div class="step-q">When you played Cyberball, what did your body do? Where did you feel it first?</div>
+          <div class="step-hint">Chest, stomach, jaw, hands, head, nowhere — all answers count.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div>
+          <div class="step-q">Of the six regions — the alarm, the color, the body, the gap, the chemistry, the work — which one feels most familiar to you?</div>
+          <div class="step-hint">Not which one sounded smartest. Which one matched something you've felt.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div>
+          <div class="step-q">Who in your life is good at running the post-game review with you? What do they actually do that helps?</div>
+          <div class="step-hint">Specific moves: do they ask questions, do they sit quietly, do they tell their own story, do they wait until you're done.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout warm">
+      <div class="callout-label">A NOTE ON RSD</div>
+      <p>You may have heard the term <em>RSD</em> — rejection sensitive dysphoria. It names something real: strong, fast, sometimes overwhelming reactions to rejection. Researchers are still working out whether it's its own diagnosis or a strong version of patterns they already had a name for. The brain regions are the same either way. The skill is the same either way. We used the word <strong>stung</strong> in this group because it's accurate and it isn't a diagnosis.</p>
+    </div>
+
+    <div class="page-nav">
+      <button onclick="showPage(3)">← SIGNAL · NOISE</button>
+      <button onclick="showPage(5)">CLOSING →</button>
+    </div>
+  </div>
+
+  <!-- ============= PAGE 5 — CLOSING ============= -->
+  <div class="page" data-page="5">
+    <h3 class="page-h"><span class="timing-tag">5 MIN</span>Pick one experiment for the week</h3>
+
+    <p class="body">One. Not all five. Pick the one that fits where you are.</p>
+
+    <ol class="menu-list">
+      <li><strong>The 24-hour rule.</strong> When you get an ambiguous sting signal, wait twenty-four hours before classifying it as real rejection. If it still reads as real after twenty-four hours, run the post-game review.</li>
+      <li><strong>Name the region.</strong> Next time you're stung, try to identify which region is loudest — the alarm, the color, the body, the gap. Naming it shifts the work from the alarm to the words.</li>
+      <li><strong>Post-game review.</strong> When you start replaying something, write three sentences about what actually happened, in order, before you write any sentence about what it means about you.</li>
+      <li><strong>Concrete vs. evaluative.</strong> When you catch yourself replaying, notice the form. "What happened?" is concrete. "Why am I like this?" is evaluative. Try to shift one to the other.</li>
+      <li><strong>The trusted second reader.</strong> When you can't tell signal from noise, ask one person you trust to read it with you. <em>Do not poll the whole friend group.</em></li>
+    </ol>
+
+    <hr class="divider">
+
+    <h3 class="page-h">One sentence checkout</h3>
+
+    <div class="checkout-card">
+      <h4>WHAT'S THE WORD THAT STUCK?</h4>
+      <p>One sentence. The word, name, idea, or sting from today that's still in your chest. Not the right answer. The honest one.</p>
+    </div>
+
+    <div class="callout">
+      <div class="callout-label">FOR THE FACILITATOR</div>
+      <p>Watch for participants who picked menu item #5 (trusted second reader) but said "no one" in the bridge question. That's the participant to check in with after group. Not necessarily a referral — sometimes it's an invitation to name an isolation pattern out loud.</p>
+    </div>
+
+    <div class="page-nav">
+      <button onclick="showPage(4)">← DISCUSSION</button>
+      <button class="ghost" disabled>END →</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="foot">
+  STUNG · v0.1 · BRIAN NUCKOLS · HESITATION MEDIA · 2026 · COMPANION BRIEF AT <a href="../Desktop/stung-rejection-litreview/index.html">stung-rejection-litreview</a>
+</div>
+
+<script>
+  /* ============= NAV ============= */
+  function showPage(idx, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-pad').forEach(b => b.classList.remove('active'));
+    const page = document.querySelector(`.page[data-page="${idx}"]`);
+    if (page) page.classList.add('active');
+    const navBtn = btn || document.querySelector(`.nav-pad[data-page="${idx}"]`);
+    if (navBtn) navBtn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key >= '0' && e.key <= '5') showPage(parseInt(e.key));
+  });
+
+  /* ============= MECHANISM PADS ============= */
+  const MECH = [
+    {
+      key: 'A', title: 'The Alarm',
+      h4: 'dACC · the alarm',
+      body: `<p>The <strong>dorsal anterior cingulate cortex</strong> is your brain's "something behaviorally important is happening" detector. Fires when you make a mistake, when you get left out, when a message reads <em>'k.'</em>, when someone's tone shifts mid-sentence.</p><p>It is an alarm. <strong>Alarms don't tell you whether the fire is real.</strong> They tell you to look.</p>`,
+      aside: `Fires above baseline within fractions of a second of an exclusion signal. Faster than conscious recognition. By the time you've thought "wait — what?", the alarm has already been going.`,
+      cite: `Eisenberger, Lieberman, &amp; Williams (2003). Does rejection hurt? <em>Science</em> 302(5643), 290–292.`,
+      caveat: `The dACC is multi-purpose. It fires for many forms of "this is behaviorally important," not just social pain. Don't read dACC activation backward as proof of rejection.`
+    },
+    {
+      key: 'B', title: 'The Color',
+      h4: 'sgACC · the color',
+      body: `<p>The <strong>subgenual anterior cingulate cortex</strong>. Different from the alarm. The alarm is fast and sharp; the sgACC is slower and lower.</p><p>The sgACC is where rejection gets its <em>color</em> — the sinking, the heaviness, the after-flavor that's still there an hour later. The Cyberball reveal won't tell you about this one. The hour after the Cyberball reveal will.</p>`,
+      aside: `Of all the cingulate regions, sgACC is the most reliably activated across rejection studies. The dACC gets the headlines. The sgACC does the work that lingers.`,
+      cite: `Rotge, Lemogne, Hinfray, et al. (2015). A meta-analysis of the anterior cingulate contribution to social pain. <em>SCAN</em> 10(1), 19–27.`
+    },
+    {
+      key: 'C', title: 'The Body',
+      h4: 'AI · the body',
+      body: `<p>The <strong>anterior insula</strong>. The part of your brain that listens to your body — your heartbeat, your stomach, your face going hot.</p><p>The sting in <em>stung</em> lives here. Same region that fires when you watch someone <em>else</em> get embarrassed. The AI doesn't fully distinguish "I am stung" from "they got stung and I am close to them."</p>`,
+      aside: `Activates with the dACC nearly every time. The two together are what most researchers mean when they say "social pain."`,
+      cite: `Critchley, Wiens, Rotshtein, Öhman, &amp; Dolan (2004). Neural systems supporting interoceptive awareness. <em>Nature Neuroscience</em> 7(2), 189–195.`
+    },
+    {
+      key: 'D', title: 'The Gap',
+      h4: 'Ventral Striatum · the gap where the warmth was',
+      body: `<p>The <strong>ventral striatum</strong>. The part of your brain that gives social inclusion its warmth. When someone you like includes you, this region lights up. When they exclude you, it goes quiet.</p><p>Rejection isn't only pain. It's <strong>the absence of an expected reward</strong>. The brain registering what's missing. The empty chair, not the chair on fire.</p>`,
+      aside: `In adolescents specifically, peer-acceptance reward triggers stronger ventral striatum response than monetary reward of similar magnitude. The reward is bigger because the system needs it more.`,
+      cite: `Davey, Allen, Harrison, Dwyer, &amp; Yücel (2010). Being liked activates primary reward and midline self-related brain regions. <em>NeuroImage</em>. · Guyer, McClure-Tone, Shiffrin, Pine, &amp; Nelson (2009). <em>Child Development</em> 80(4), 1000–1015.`
+    },
+    {
+      key: 'E', title: 'The Chemistry',
+      h4: 'μ-Opioid · the chemistry of belonging and loss',
+      body: `<p>The <strong>mu-opioid system</strong>. The same body chemistry that makes a hug warm. That makes being chosen feel like being chosen. That makes belonging feel like belonging.</p><p>Endogenous opioid release during inclusion. <em>Opioid suppression during exclusion.</em> The system that gives bonds their warmth is the same system that registers their loss. This isn't metaphor. This is chemistry.</p>`,
+      aside: `When researchers gave participants naltrexone — a medication that blocks opioid receptors — they reported feeling more socially disconnected, even with no rejection event. The medication blocks the warmth, not the pain.`,
+      cite: `Hsu, Sanford, Meyers, Love, Hazlett, et al. (2013). Response of the μ-opioid system to social rejection and acceptance. <em>Molecular Psychiatry</em> 18(11), 1211–1217. · Way, Taylor, &amp; Eisenberger (2009). <em>PNAS</em> 106(35), 15079–15084. · Inagaki, Ray, Irwin, Way, &amp; Eisenberger (2016). <em>SCAN</em> 11(5), 728–735.`
+    },
+    {
+      key: 'F', title: 'The Work',
+      h4: 'rVLPFC · the work the skill targets',
+      body: `<p>The <strong>right ventrolateral prefrontal cortex</strong>. The part of your brain that does the work of putting words on what you're feeling, slowing the alarm, and running the post-game review.</p><p>When researchers scan the brains of people who handle rejection well, <em>this is where the difference is.</em> Not in the alarm. In the regulation.</p><p>The skills you'll meet in this group — naming the region, the 24-hour rule, concrete vs. evaluative replay — are all aimed at recruiting this region. <strong>You aren't trying to turn the alarm off.</strong> You're trying to give the rVLPFC something to do.</p>`,
+      aside: `Eisenberger's original 2003 study found rVLPFC activity was inversely correlated with subjective distress. The more this region was active, the less the person felt the sting. The skill is real because the region is real.`,
+      cite: `Eisenberger, Lieberman, &amp; Williams (2003). · Kross, Davidson, Weber, &amp; Ochsner (2009). Coping with emotions past: the neural bases of regulating affect associated with negative autobiographical memories. <em>Biological Psychiatry</em> 65(5), 361–366.`
+    }
+  ];
+
+  function openMech(idx, padEl) {
+    document.querySelectorAll('.mech-pad').forEach(p => p.classList.remove('open'));
+    if (padEl) padEl.classList.add('open');
+    const m = MECH[idx];
+    const host = document.getElementById('mech-detail-host');
+    host.innerHTML = `
+      <div class="mech-detail show">
+        <h4>${m.h4}</h4>
+        ${m.body}
+        ${m.aside ? `<div class="aside">${m.aside}</div>` : ''}
+        ${m.caveat ? `<div class="caveat">${m.caveat}</div>` : ''}
+        <div class="citation">${m.cite}</div>
+      </div>`;
+    host.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  /* ============= CYBERBALL ============= */
+  const CB = {
+    state: 'idle',
+    holder: null,
+    throwCount: 0,
+    toYou: 0,
+    perPlayer: [0, 0, 0, 0],
+    totalThrows: 24,
+    inclusiveCutoff: 7,
+    inclusiveBase: 0.32,
+    timeout: null
+  };
+
+  function cyberballStart() {
+    if (CB.state === 'playing') return;
+    cyberballReset(true);
+    CB.state = 'playing';
+    document.getElementById('cb-start-btn').style.display = 'none';
+    document.getElementById('cb-prompt').textContent = 'GAME ON';
+    setTimeout(() => cbHandoff(Math.floor(Math.random() * 3) + 1), 600);
+  }
+
+  function cyberballReset(keepBtns) {
+    CB.state = 'idle';
+    CB.holder = null;
+    CB.throwCount = 0;
+    CB.toYou = 0;
+    CB.perPlayer = [0, 0, 0, 0];
+    if (CB.timeout) clearTimeout(CB.timeout);
+    updateCBStats();
+    document.querySelectorAll('.cb-player').forEach(p => {
+      p.classList.remove('holder');
+      p.classList.remove('clickable');
+      p.onclick = null;
+    });
+    document.getElementById('cb-end').classList.remove('show');
+    document.getElementById('cb-prompt').textContent = 'CLICK START';
+    if (!keepBtns) {
+      document.getElementById('cb-start-btn').style.display = '';
+      document.getElementById('cb-reset-btn').style.display = 'none';
+    }
+    document.getElementById('cb-reveal').style.display = 'none';
+    // Park ball at center
+    setBall(50, 50);
+  }
+
+  function setBall(xPct, yPct) {
+    const ball = document.getElementById('cb-ball');
+    ball.style.left = xPct + '%';
+    ball.style.top = yPct + '%';
+  }
+
+  function getPlayerPos(idx) {
+    const positions = [
+      { x: 22, y: 78 }, // YOU (0)
+      { x: 22, y: 18 }, // ALEX (1)
+      { x: 78, y: 28 }, // JORDAN (2)
+      { x: 78, y: 72 }  // SAM (3)
+    ];
+    return positions[idx];
+  }
+
+  function cbHandoff(toIdx) {
+    if (CB.state !== 'playing') return;
+    // Move ball to recipient
+    const pos = getPlayerPos(toIdx);
+    setBall(pos.x, pos.y);
+    document.querySelectorAll('.cb-player').forEach(p => p.classList.remove('holder'));
+    const playerEl = document.getElementById('cb-p' + toIdx);
+    playerEl.classList.add('holder');
+
+    CB.holder = toIdx;
+    CB.perPlayer[toIdx] += 1;
+    document.getElementById('cb-p' + toIdx + '-throws').textContent = CB.perPlayer[toIdx];
+    if (toIdx === 0) CB.toYou += 1;
+    updateCBStats();
+
+    if (toIdx === 0) {
+      // User's turn
+      document.getElementById('cb-prompt').textContent = 'CLICK A PLAYER TO THROW';
+      [1, 2, 3].forEach(i => {
+        const el = document.getElementById('cb-p' + i);
+        el.classList.add('clickable');
+        el.onclick = () => { cbUserThrow(i); };
+      });
+    } else {
+      // Computer's turn
+      document.getElementById('cb-prompt').textContent = (CB.throwCount >= CB.inclusiveCutoff && Math.random() < 0.92) ? '...' : '...';
+      CB.timeout = setTimeout(() => {
+        cbThrow();
+      }, 950 + Math.random() * 700);
+    }
+  }
+
+  function cbUserThrow(toIdx) {
+    [1, 2, 3].forEach(i => {
+      const el = document.getElementById('cb-p' + i);
+      el.classList.remove('clickable');
+      el.onclick = null;
+    });
+    cbCompleteThrow(toIdx);
+  }
+
+  function cbThrow() {
+    if (CB.state !== 'playing' || CB.holder === 0) return;
+    const others = [1, 2, 3].filter(i => i !== CB.holder);
+    let target;
+    if (CB.throwCount < CB.inclusiveCutoff) {
+      // Inclusive phase — roughly 1/3 chance to throw to YOU
+      if (Math.random() < CB.inclusiveBase) target = 0;
+      else target = others[Math.floor(Math.random() * others.length)];
+    } else {
+      // Exclusion phase — only rare throws to YOU
+      if (Math.random() < 0.04) target = 0;
+      else target = others[Math.floor(Math.random() * others.length)];
+    }
+    cbCompleteThrow(target);
+  }
+
+  function cbCompleteThrow(toIdx) {
+    CB.throwCount += 1;
+    if (CB.throwCount >= CB.totalThrows) {
+      // Final throw — animate then end
+      const pos = getPlayerPos(toIdx);
+      setBall(pos.x, pos.y);
+      const playerEl = document.getElementById('cb-p' + toIdx);
+      document.querySelectorAll('.cb-player').forEach(p => p.classList.remove('holder'));
+      playerEl.classList.add('holder');
+      CB.perPlayer[toIdx] += 1;
+      document.getElementById('cb-p' + toIdx + '-throws').textContent = CB.perPlayer[toIdx];
+      if (toIdx === 0) CB.toYou += 1;
+      updateCBStats();
+      setTimeout(cyberballEnd, 1000);
+      return;
+    }
+    cbHandoff(toIdx);
+  }
+
+  function updateCBStats() {
+    document.getElementById('cb-throws').textContent = `${CB.throwCount} / ${CB.totalThrows}`;
+    document.getElementById('cb-toyou').textContent = CB.toYou;
+    document.getElementById('cb-bar').style.width = `${(CB.throwCount / CB.totalThrows) * 100}%`;
+  }
+
+  function cyberballEnd() {
+    CB.state = 'done';
+    const expected = Math.round(CB.totalThrows / 4);
+    const inclusivePhase = CB.inclusiveCutoff;
+    const exclusivePhase = CB.totalThrows - inclusivePhase;
+    document.getElementById('cb-stats').innerHTML = `
+      THROWS TO YOU: <strong>${CB.toYou}</strong> / ${CB.totalThrows}<br>
+      "FAIR SHARE" WOULD HAVE BEEN: <strong>${expected}</strong><br>
+      FIRST ${inclusivePhase} THROWS: INCLUSIVE · LAST ${exclusivePhase}: NOT
+    `;
+    document.getElementById('cb-end').classList.add('show');
+    document.getElementById('cb-prompt').textContent = '';
+  }
+
+  function cyberballReveal() {
+    document.getElementById('cb-end').classList.remove('show');
+    document.getElementById('cb-reveal').style.display = 'block';
+    document.getElementById('cb-reset-btn').style.display = '';
+    document.getElementById('cb-reveal').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // Live slider value
+  document.addEventListener('DOMContentLoaded', () => {
+    const slider = document.getElementById('cb-distress');
+    const sliderVal = document.getElementById('cb-distress-val');
+    if (slider && sliderVal) {
+      slider.addEventListener('input', () => { sliderVal.textContent = slider.value; });
+    }
+  });
+
+  /* ============= SIGNAL VS NOISE ============= */
+  const SN = [
+    {
+      tag: 'SCENARIO 01',
+      text: `A friend leaves you on read for six hours, then sends a meme like nothing happened.`,
+      answer: 'noise',
+      reveal: `Six hours of silence is below the threshold for real rejection signal. Phones get put down. The meme is <strong>re-engagement</strong>, not avoidance. Your alarm fired on the silence. Your rVLPFC's job is to update on the meme.`
+    },
+    {
+      tag: 'SCENARIO 02',
+      text: `Your partner texts: "I think we need to talk this weekend."`,
+      answer: 'signal',
+      reveal: `Pre-announced relationship conversation is a real signal. It doesn't mean breakup — it means <strong>the state of the relationship is on the table.</strong> Hold the verdict until the conversation. But the alarm is right to fire.`
+    },
+    {
+      tag: 'SCENARIO 03',
+      text: `A close friend replies to your long message with: "k."`,
+      answer: 'noise',
+      reveal: `"k" is <em>style</em>, not <em>content</em>. Read patterns over a week before classifying. If "k" is how this friend always replies, it's their dialect. If it's a change from their pattern, that's data — but one instance isn't a signal.`
+    },
+    {
+      tag: 'SCENARIO 04',
+      text: `Your crush walks past you in the hall and doesn't say hi.`,
+      answer: 'noise',
+      reveal: `The base rate of hallway non-greeting is enormous. People are in their heads, on their phones, late for class, avoiding someone else, mid-thought. <strong>One pass doesn't move the prior.</strong> Your alarm fired because crushes have privileged threat-detection status. That's about your alarm, not about them.`
+    },
+    {
+      tag: 'SCENARIO 05',
+      text: `A friend has canceled three hangouts in a row with vague excuses.`,
+      answer: 'signal',
+      reveal: `Three is the pattern threshold. <strong>Vague excuses plus repeat plus no counter-offer of new times</strong> equals avoidant withdrawal signal. Doesn't mean they hate you. Means something has changed and it's worth asking directly.`
+    },
+    {
+      tag: 'SCENARIO 06',
+      text: `You walk into the lunchroom. The group goes quiet for a second, then resumes.`,
+      answer: 'noise',
+      reveal: `A second of silence is below the threshold. Group rhythms break and resume constantly. The brain reads ambiguity as threat — that's the dACC doing its job. <em>But "they were talking about me" is a verdict the data does not support.</em>`
+    },
+    {
+      tag: 'SCENARIO 07',
+      text: `A friend group is making plans in the group chat. You're in the group. You weren't tagged or asked.`,
+      answer: 'signal',
+      reveal: `Soft signal. Being in the chat but not addressed is asymmetric — it's not a hard exclusion, but it is a piece of data worth tracking. <strong>Not a verdict. A data point.</strong> If it happens again next week, it's a stronger signal.`
+    },
+    {
+      tag: 'SCENARIO 08',
+      text: `Your DM to someone you like is on read for three days.`,
+      answer: 'signal',
+      reveal: `Three days past your normal response time is enough to update your prior. Worth a follow-up message, not a self-attack. <em>The follow-up is the experiment</em> — what they do with the second message is the data point that matters.`
+    }
+  ];
+
+  const SNState = {
+    idx: 0,
+    score: 0,
+    answered: false
+  };
+
+  function snRender() {
+    const round = SNState.idx + 1;
+    const total = SN.length;
+    document.getElementById('sn-round').textContent = `${round} / ${total}`;
+    document.getElementById('sn-bar').style.width = `${((SNState.idx) / total) * 100}%`;
+    document.getElementById('sn-score').textContent = SNState.score;
+    if (SNState.idx >= total) {
+      document.getElementById('sn-card').style.display = 'none';
+      document.getElementById('sn-end').classList.add('show');
+      document.getElementById('sn-final-score').textContent = `${SNState.score} / ${total}`;
+      document.getElementById('sn-bar').style.width = '100%';
+      return;
+    }
+    const sc = SN[SNState.idx];
+    document.getElementById('sn-tag').textContent = sc.tag;
+    document.getElementById('sn-text').textContent = sc.text;
+    document.getElementById('sn-reveal').classList.remove('show');
+    SNState.answered = false;
+  }
+
+  function snVote(choice) {
+    if (SNState.answered) return;
+    SNState.answered = true;
+    const sc = SN[SNState.idx];
+    const right = (choice === sc.answer);
+    if (right) SNState.score += 1;
+    const verdictEl = document.getElementById('sn-verdict');
+    verdictEl.className = 'verdict ' + (right ? 'right' : 'wrong');
+    verdictEl.textContent = right
+      ? `✓ YOU CALLED IT — ${sc.answer.toUpperCase()}`
+      : `✗ ACTUALLY ${sc.answer.toUpperCase()}`;
+    document.getElementById('sn-explain').innerHTML = sc.reveal;
+    document.getElementById('sn-reveal').classList.add('show');
+    document.getElementById('sn-score').textContent = SNState.score;
+  }
+
+  function snNext() {
+    SNState.idx += 1;
+    snRender();
+  }
+
+  function snReset() {
+    SNState.idx = 0;
+    SNState.score = 0;
+    SNState.answered = false;
+    document.getElementById('sn-card').style.display = '';
+    document.getElementById('sn-end').classList.remove('show');
+    snRender();
+  }
+
+  // Initial render
+  document.addEventListener('DOMContentLoaded', snRender);
+</script>
+
+</body>
+</html>
